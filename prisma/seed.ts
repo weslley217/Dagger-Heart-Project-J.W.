@@ -4,7 +4,19 @@ import { hashPassword } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { toJson } from "@/lib/utils";
 
+function requiredSeedPassword(name: string): string {
+  const value = process.env[name]?.trim();
+  if (!value || value.length < 8) {
+    throw new Error(
+      `Defina ${name} no ambiente local com pelo menos 8 caracteres antes de rodar o seed. Nunca versione senhas reais.`,
+    );
+  }
+  return value;
+}
+
 async function main() {
+  const playerPassword = requiredSeedPassword("SEED_PLAYER_PASSWORD");
+  const masterPassword = requiredSeedPassword("SEED_MASTER_PASSWORD");
   const campaign = await db.campaign.upsert({
     where: { id: "campanha-local" },
     update: {
@@ -22,13 +34,13 @@ async function main() {
     where: { username: "joão" },
     update: {
       displayName: "João",
-      passwordHash: hashPassword("1234"),
+      passwordHash: hashPassword(playerPassword),
       role: "PLAYER",
     },
     create: {
       username: "joão",
       displayName: "João",
-      passwordHash: hashPassword("1234"),
+      passwordHash: hashPassword(playerPassword),
       role: "PLAYER",
     },
   });
@@ -37,13 +49,13 @@ async function main() {
     where: { username: "mestre" },
     update: {
       displayName: "Mestre",
-      passwordHash: hashPassword("1234"),
+      passwordHash: hashPassword(masterPassword),
       role: "MASTER",
     },
     create: {
       username: "mestre",
       displayName: "Mestre",
-      passwordHash: hashPassword("1234"),
+      passwordHash: hashPassword(masterPassword),
       role: "MASTER",
     },
   });

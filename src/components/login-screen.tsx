@@ -9,27 +9,21 @@ import { SurfaceCard } from "@/components/ui/surface-card";
 
 type Role = "PLAYER" | "MASTER";
 
-const presets: Array<{
+const profiles: Array<{
   role: Role;
   title: string;
-  username: string;
-  password: string;
   icon: typeof UserCircle2;
   summary: string;
 }> = [
   {
     role: "PLAYER",
     title: "Jogador",
-    username: "joao",
-    password: "1234",
     icon: UserCircle2,
     summary: "Acesso à home, criador de ficha, fichas base e campanhas abertas.",
   },
   {
     role: "MASTER",
     title: "Mestre",
-    username: "mestre",
-    password: "123456",
     icon: Shield,
     summary: "Cria campanhas, logins de jogador e controla a aventura em tempo real.",
   },
@@ -38,8 +32,8 @@ const presets: Array<{
 export function LoginScreen() {
   const router = useRouter();
   const [role, setRole] = useState<Role>("PLAYER");
-  const [username, setUsername] = useState("joao");
-  const [password, setPassword] = useState("1234");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -91,7 +85,7 @@ export function LoginScreen() {
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
-            {presets.map((preset) => {
+            {profiles.map((preset) => {
               const Icon = preset.icon;
               const active = role === preset.role;
 
@@ -105,8 +99,8 @@ export function LoginScreen() {
                   }`}
                   onClick={() => {
                     setRole(preset.role);
-                    setUsername(preset.username);
-                    setPassword(preset.password);
+                    setUsername("");
+                    setPassword("");
                   }}
                 >
                   <div className="flex items-center gap-3">
@@ -115,9 +109,6 @@ export function LoginScreen() {
                     </span>
                     <div>
                       <p className="text-lg font-semibold text-white">{preset.title}</p>
-                      <p className="text-sm text-white/50">
-                        {preset.username} / {preset.password}
-                      </p>
                     </div>
                   </div>
                   <p className="mt-4 text-sm leading-6 text-white/65">{preset.summary}</p>
@@ -146,8 +137,8 @@ export function LoginScreen() {
                   }`}
                   onClick={() => {
                     setRole(option);
-                    setUsername(option === "PLAYER" ? "joao" : "mestre");
-                    setPassword(option === "PLAYER" ? "1234" : "123456");
+                    setUsername("");
+                    setPassword("");
                   }}
                 >
                   {option === "PLAYER" ? "Jogador" : "Mestre"}
@@ -161,7 +152,7 @@ export function LoginScreen() {
                 className="field"
                 value={username}
                 onChange={(event) => setUsername(event.target.value)}
-                placeholder="joao"
+                placeholder="seu-usuario"
               />
             </label>
 
@@ -174,7 +165,7 @@ export function LoginScreen() {
                   className="field pl-11"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  placeholder="1234"
+                  placeholder="sua senha"
                 />
               </div>
             </label>
