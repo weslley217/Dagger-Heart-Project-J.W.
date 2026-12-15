@@ -10,10 +10,9 @@ Plataforma web para Daggerheart com backend Supabase, focada em:
 - importação de cartas por `DH-Baralho.pdf`, JSON e cadastro manual
 - atualização em tempo real via Supabase Realtime + refresh reativo
 
-## Acessos padrão
+## Acesso
 
-- `mestre / 123456`
-- `joao / 1234` (jogador de exemplo)
+Sem auto-cadastro público: contas de mestre e jogadores são criadas pelo administrador da campanha. Credenciais não são publicadas neste repositório; defina as suas no seu ambiente/banco.
 
 ## Fonte de dados usada
 
